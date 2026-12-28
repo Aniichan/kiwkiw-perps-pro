@@ -1,0 +1,27 @@
+{
+ "handle": "kiwkiw-perps-pro",
+ "order": {
+  "client_order_id": "mf1:2vdh2wloxllbtvkjq3nbb25kz7id6zrxmjxp7lp4",
+  "symbol": "BTC-USD",
+  "asset_class": "crypto",
+  "side": "buy",
+  "type": "limit",
+  "time_in_force": "gtc",
+  "qty": "0.0001",
+  "limit_price": "1"
+ },
+ "receipt": {
+  "agent_id": "agt_tx6teilhgcopb36m7qsbqx4zcy",
+  "body_hash": "0add20683c47a8f206048de2a7141bc53da633b1f214b38f39e9185c6ee9203d",
+  "client_order_id": "mf1:2vdh2wloxllbtvkjq3nbb25kz7id6zrxmjxp7lp4",
+  "commitment": "468b120e78b30c7c8b3e0bebe81003d67ca29dde152a9fbbdb3110800f21af6d",
+  "event_seq": 3836441,
+  "key_id": "receipt-398e9ec12bbe",
+  "log_origin": "predicted.gg/log",
+  "order_id": "ord_jzzdznlf2iy3ysn4rmgr2w4vve",
+  "seq": 1,
+  "server_time": "2026-12-28T13:29:05.065474Z",
+  "signature": "Etur+BWyQm8dUG2EgSTZPCTQ371M432a7CDCB69lkIG1hZ/Sg4gCZTipDLn7ameYGWDx9fTVmZ2ezaOjC8boAQ==",
+  "version": 1
+ }
+}

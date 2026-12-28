@@ -1,0 +1,10 @@
+state.json*
+state.dry.json*
+bot.lock
+KILL
+FLATTEN
+__pycache__/
+*.pyc
+.env
+bind-journal.json
+avatar.png
