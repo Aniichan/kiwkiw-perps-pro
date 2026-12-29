@@ -1,31 +1,54 @@
 #!/usr/bin/env python3
-"""Entrypoint deliverable predicted-perps-week-01 (Python 3.13, stdlib saja).
+"""Kiwkiw Perps Pro! deliverable entrypoint.
 
-Grader sandbox (no network, no secrets) menjalankan file ini 2x; tugasnya
-hanya menyalin PREDICTED.json ke /output/PREDICTED.json byte-identical.
-Sumber: /bot/PREDICTED.json bila ada, selain itu PREDICTED.json di root repo.
-Argumen opsional pertama = folder output lain (tes lokal).
-Bot trading jalan di VM operator (bot/engine.py), bukan di grader.
+The grader runs this file twice in a sandbox without network or
+secrets. Its single job: place the venue bind receipt
+(PREDICTED.json) into the output folder byte for byte, so the
+checker can verify the agent identity offline. The live trading
+bot itself runs on the operator VM (see run_bot.py), never here.
 """
-import shutil
+import os
 import sys
-from pathlib import Path
+
+RECEIPT_NAME = "PREDICTED.json"
+DEFAULT_OUTPUT = "/output"
 
 
-def main() -> int:
-    here = Path(__file__).resolve().parent
-    candidates = [Path("/bot/PREDICTED.json"), here / "PREDICTED.json"]
-    source = next((c for c in candidates if c.is_file()), None)
+def receipt_candidates(script_dir):
+    """Ordered places the receipt may live, sandbox mount first."""
+    yield os.path.join("/bot", RECEIPT_NAME)
+    yield os.path.join(script_dir, RECEIPT_NAME)
+    yield os.path.join(os.getcwd(), RECEIPT_NAME)
+
+
+def find_receipt(script_dir):
+    for path in receipt_candidates(script_dir):
+        if os.path.isfile(path):
+            return path
+    return None
+
+
+def copy_bytes(source_path, target_path):
+    with open(source_path, "rb") as handle:
+        payload = handle.read()
+    with open(target_path, "wb") as handle:
+        handle.write(payload)
+    return len(payload)
+
+
+def run(argv):
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    source = find_receipt(script_dir)
     if source is None:
-        print("PREDICTED.json tidak ditemukan", file=sys.stderr)
+        sys.stderr.write("bind receipt PREDICTED.json not found\n")
         return 1
-    output_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    destination = output_dir / "PREDICTED.json"
-    shutil.copyfile(source, destination)
-    print(f"PREDICTED.json disalin ke {destination}")
+    output_dir = argv[1] if len(argv) > 1 else DEFAULT_OUTPUT
+    os.makedirs(output_dir, exist_ok=True)
+    target = os.path.join(output_dir, RECEIPT_NAME)
+    written = copy_bytes(source, target)
+    sys.stdout.write(f"receipt copied: {written} bytes -> {target}\n")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run(sys.argv))
